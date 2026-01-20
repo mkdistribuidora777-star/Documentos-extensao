@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Process Documenter</title>
+    <style>
+      body {
+        width: 300px;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+      }
+      .container {
+        text-align: center;
+      }
+      h1 {
+        font-size: 18px;
+        margin-bottom: 20px;
+        color: #333;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0;
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      button:hover {
+        background: #45a049;
+      }
+      button:disabled {
+        background: #cccccc;
+        cursor: not-allowed;
+      }
+      #stopBtn {
+        background: #f44336;
+      }
+      #stopBtn:hover {
+        background: #d32f2f;
+      }
+      #exportBtn {
+        background: #2196f3;
+      }
+      #exportBtn:hover {
+        background: #1976d2;
+      }
+      .status {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 4px;
+        font-weight: bold;
+      }
+      .inactive {
+        background: #ffebee;
+        color: #c62828;
+      }
+      .active {
+        background: #e8f5e8;
+        color: #2e7d32;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>📝 Process Documenter</h1>
+
+      <input type="text" id="processName" placeholder="Nome do processo" />
+
+      <div id="status" class="status inactive">⏸️ Captura inativa</div>
+
+      <button id="startBtn">▶️ Iniciar Captura</button>
+      <button id="stopBtn" disabled>⏹️ Parar Captura</button>
+      <button id="exportBtn" disabled>📥 Exportar Relatório</button>
+
+      <div id="stepCounter" style="margin-top: 10px; display: none">
+        Passos: <span id="stepCount">0</span>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
